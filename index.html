@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 - 王欣</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            /* 全局雪花背景图 */
+            background: url('images/bg_snow.jpg') no-repeat fixed center;
+            background-size: cover;
+            color: #ffffff;
+        }
+        /* 顶部导航 */
+        nav {
+            display: flex;
+            justify-content: space-evenly;
+            padding: 12px 0;
+            background: rgba(255,255,255,0.15);
+        }
+        nav a {
+            text-decoration: none;
+            color: #79a6d2;
+            font-size: 23px;
+            font-weight: 500;
+        }
+        /* 顶部横幅banner */
+        .banner {
+            height: 340px;
+            background: url('images/banner_cat.jpg') no-repeat center top;
+            background-size: cover;
+            position: relative;
+            text-align: right;
+            padding-top: 140px;
+            padding-right: 60px;
+        }
+        .banner h1 {
+            color: #ffffff;
+            font-size: 42px;
+            font-weight: bold;
+            text-shadow: 2px 2px 6px #668cb8;
+        }
+        /* 通用半透明卡片容器 */
+        .card-wrap {
+            margin: 22px 18px;
+            padding: 26px 20px;
+            background: rgba(255,255,255,0.38);
+            border-radius: 16px;
+        }
+        .card-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 1px 1px 4px #55789c;
+        }
+        /* 关于我布局：左右分栏 */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        .about img {
+            width: 100%;
+            max-width: 320px;
+            border-radius: 12px;
+        }
+        .about-info p {
+            font-size: 24px;
+            line-height: 2.2;
+            text-shadow: 1px 1px 3px #446688;
+        }
+        /* 双栏容器（美食&爱好 / 听歌&旅游） */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        /* 美食：3行2列6张图 */
+        .img-grid-food {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        /* 爱好：2行2列4张图（修改重点） */
+        .img-grid-hobby {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .grid-item img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        /* 听歌单张图片 */
+        .music-single-img img {
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+            display: block;
+            border-radius: 10px;
+        }
+        /* 旅游6图网格 2行3列 */
+        .tour-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 10px;
+        }
+        .tour-grid img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        /* 我的家乡板块 左右图文 */
+        .hometown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        .hometown-text p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            text-shadow: 1px 1px 3px #335577;
+        }
+        .hometown-imgs {
+            display: grid;
+            grid-template-rows: auto auto auto;
+            gap: 12px;
+        }
+        .hometown-imgs img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        /* 留言板表单 */
+        .msg-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 500px;
+            margin: 0 auto;
+            font-size: 24px;
+        }
+        .msg-form input, .msg-form textarea {
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            font-size: 26px;
+        }
+        .submit-btn {
+            color: #3cd069;
+        }
+        .clear-btn {
+            color: #aaaaaa;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav>
+        <a href="#home">首页</a>
+        <a href="#about">关于我</a>
+        <a href="#hobby">兴趣爱好</a>
+        <a href="#hometown">我的家乡</a>
+        <a href="#msg">留言板</a>
+    </nav>
+
+    <!-- 首页横幅 -->
+    <div class="banner" id="home">
+        <h1>welcome!</h1>
+    </div>
+
+    <!-- 关于我板块 -->
+    <div class="card-wrap about" id="about">
+        <div class="about-img">
+            <img src="images/avatar.jpg" alt="个人头像">
+        </div>
+        <div class="about-info">
+            <p>姓名：王欣</p>
+            <p>性别：女</p>
+            <p>学号：2025380835</p>
+            <p>星座：金牛座</p>
+            <p>所在地：中国河南</p>
+            <p>学校：郑信科</p>
+        </div>
+    </div>
+
+    <!-- 美食 + 兴趣爱好 双栏 -->
+    <div class="two-col">
+        <!-- 美食（6张不变） -->
+        <div class="card-wrap" id="food">
+            <h2 class="card-title">美食</h2>
+            <div class="img-grid-food">
+                <div class="grid-item"><img src="images/food2.jpg" alt="美食1"></div>
+                <div class="grid-item"><img src="images/food3.jpg" alt="美食2"></div>
+                <div class="grid-item"><img src="images/food6.jpg" alt="美食3"></div>
+                <div class="grid-item"><img src="images/food4.jpg" alt="美食4"></div>
+                <div class="grid-item"><img src="images/food5.jpg" alt="美食5"></div>
+                <div class="grid-item"><img src="images/food1.jpg" alt="美食6"></div>
+            </div>
+        </div>
+        <!-- 爱好手绘（修改为4张图，2行2列） -->
+        <div class="card-wrap" id="hobby">
+            <h2 class="card-title">爱好</h2>
+            <div class="img-grid-hobby">
+                <div class="grid-item"><img src="images/paint1.jpg" alt="工笔画1"></div>
+                <div class="grid-item"><img src="images/paint2.jpg" alt="工笔画2"></div>
+                <div class="grid-item"><img src="images/paint3.jpg" alt="花卉手绘"></div>
+                <div class="grid-item"><img src="images/paint4.jpg" alt="花卉"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 听歌 + 旅游 双栏 -->
+    <div class="two-col">
+        <!-- 听歌板块 -->
+        <div class="card-wrap">
+            <h2 class="card-title">听歌</h2>
+            <div class="music-single-img">
+                <img src="images/tingge.jpg" alt="2025听歌年度截图">
+            </div>
+        </div>
+        <!-- 旅游板块 -->
+        <div class="card-wrap">
+            <h2 class="card-title">旅游</h2>
+            <div class="tour-grid">
+                <div class="grid-item"><img src="images/tour1.jpg" alt="金塔"></div>
+                <div class="grid-item"><img src="images/tour2.jpg" alt="古楼"></div>
+                <div class="grid-item"><img src="images/tour3.jpg" alt="石窟"></div>
+                <div class="grid-item"><img src="images/tour4.jpg" alt="古殿"></div>
+                <div class="grid-item"><img src="images/tour5.jpg" alt="白马寺"></div>
+                <div class="grid-item"><img src="images/tour6.jpg" alt="佛塔"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 我的家乡板块 -->
+    <div class="card-wrap" id="hometown">
+        <h2 class="card-title">我的家乡</h2>
+        <div class="hometown">
+            <div class="hometown-text">
+                <p>南阳·内乡县衙|俗称 “天下第一衙”<br>全国唯一完整县级衙门<br>四大官衙之一，俗称 “天下第一衙”<br>五品官（相当于现在的厅级干部）</p>
+                <p>云游宝天曼-原始森林生态线<br>宝天曼原始森林生态线|一场<br>与自然的深度对话</p>
+                <p>内乡圣垛山<br>内乡第一高峰<br>海拔1574米 二十八道弯</p>
+            </div>
+            <div class="hometown-imgs">
+                <img src="images/county.jpg" alt="内乡县衙">
+                <img src="images/baotianman.jpg" alt="宝天曼森林">
+                <img src="images/shengdou.jpg" alt="圣垛山山林">
+            </div>
+        </div>
+    </div>
+
+    <!-- 留言板板块 -->
+    <div class="card-wrap" id="msg">
+        <h2 class="card-title">留言板</h2>
+        <div class="msg-form">
+            <label>昵称：<input type="text"></label>
+            <label>邮箱：<input type="email"></label>
+            <label>留言：<textarea rows="5"></textarea></label>
+            <div class="btn-group">
+                <span class="submit-btn">提交</span>
+                <span class="clear-btn">清空</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
